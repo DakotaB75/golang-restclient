@@ -202,3 +202,17 @@ rest.AddMockups(&mock)
 v := rest.Get(myURL)
 
 ```
+
+## Rate limiting and 429 responses
+
+The Mercado Libre API enforces rate limits at the application and user level.
+This client does not bypass or increase those limits.
+
+If you are receiving frequent `429 Too Many Requests` responses:
+
+- Ensure your application credentials have sufficient quota.
+- Avoid parallel requests without backoff.
+- Implement client-side throttling and exponential retry logic.
+- Prefer batching or caching when possible.
+
+Rate limits are enforced by Mercado Libre infrastructure and cannot be increased from the SDK side.
